@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#061233">
+<meta name="description" content="Sorteio dos grupos da II Copa Santidade.">
+<title>Sorteio da II Copa Santidade</title>
+<style>/*CSS*/</style>
+</head>
+<body data-phase="setup">
+<canvas id="scene" aria-hidden="true"></canvas>
+
+<main>
+  <section id="stage" aria-label="Globo do sorteio">
+    <header>
+      <img id="logo" alt="II Copa Santidade, Decanato Centro, 12 e 13 de dezembro" width="192" height="192">
+      <h1>Sorteio dos grupos</h1>
+    </header>
+
+    <div id="count" aria-hidden="true"></div>
+    <img id="crest" alt="" hidden>
+    <div id="ribbon" hidden><span></span></div>
+    <p id="dest" hidden></p>
+
+    <div id="bar">
+      <div id="actions">
+        <button id="next" class="primary">Sortear próximo</button>
+        <button id="all">Sortear todos</button>
+      </div>
+      <div id="toggles">
+        <label class="switch" title="Tecla S"><input type="checkbox" id="suspense"><i></i>Suspense</label>
+        <label class="switch" title="Tecla M"><input type="checkbox" id="sound"><i></i>Som</label>
+        <button id="full" class="quiet" title="Tecla F">Tela cheia</button>
+      </div>
+    </div>
+    <button id="skip" class="quiet" hidden>Pular animação</button>
+  </section>
+
+  <aside>
+    <form id="setup" autocomplete="off">
+      <div class="scroll">
+        <div id="steppers"></div>
+        <div id="status" role="status"></div>
+        <fieldset id="order">
+          <legend>Para qual grupo vai cada time</legend>
+          <label><input type="radio" name="order" value="rotate"><span>Um em cada grupo</span></label>
+          <label><input type="radio" name="order" value="fill"><span>Completa o grupo</span></label>
+          <label><input type="radio" name="order" value="random"><span>Sorteia o grupo</span></label>
+        </fieldset>
+        <div class="teams-head">
+          <h2>Times</h2>
+          <div><button type="button" id="restore" class="quiet">Usar os 12 inscritos</button><button type="button" id="clear" class="quiet">Limpar</button></div>
+        </div>
+        <p class="hint">Dá para colar a lista inteira no primeiro campo, um time por linha.</p>
+        <ol id="teams"></ol>
+      </div>
+      <button id="start" class="primary">Começar o sorteio</button>
+    </form>
+
+    <div id="board">
+      <div class="board-head">
+        <p id="left" role="status"></p>
+        <div>
+          <button id="copy" class="quiet">Copiar grupos</button>
+          <button id="image" class="quiet">Baixar imagem</button>
+          <button id="reset" class="quiet">Recomeçar</button>
+        </div>
+      </div>
+      <div id="groups"></div>
+    </div>
+  </aside>
+</main>
+
+<canvas id="fx" aria-hidden="true"></canvas>
+<p id="toast" role="status"></p>
+<p id="live" class="sr" aria-live="assertive"></p>
+
+<dialog id="confirm">
+  <form method="dialog">
+    <h2>Apagar este sorteio?</h2>
+    <p>Os grupos já sorteados serão perdidos. Os nomes dos times continuam salvos.</p>
+    <div>
+      <button value="no" autofocus>Manter sorteio</button>
+      <button value="yes" class="danger">Apagar e recomeçar</button>
+    </div>
+  </form>
+</dialog>
+<script>/*JS*/</script>
+</body>
+</html>
